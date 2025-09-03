@@ -1,7 +1,7 @@
 #title {
     margin-right: 10px;
     margin-bottom: 20px;
-    font-size: 25px;
+    font-size: 20px;
 }
 
 #takhfif {
@@ -12,4 +12,9 @@
     padding-left: 5px;
     margin-right: 10px;
     font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#menu {
+    margin-right: 10px;
 }
