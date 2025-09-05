@@ -1,3 +1,5 @@
+let pasta = 0
+
 async function fetchData() {
     try {
         let response = await fetch("main.json", {
@@ -38,3 +40,7 @@ async function fetchData() {
 }
 
 fetchData();
+
+function Pasta() {
+    pasta++;
+}
