@@ -18,3 +18,11 @@
 #menu {
     margin-right: 10px;
 }
+
+.af:hover {
+    background-color: rgb(222, 219, 219) !important;
+}
+
+.af {
+    transition: 0.3s;
+}
