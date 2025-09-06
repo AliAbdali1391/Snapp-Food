@@ -1,46 +1,40 @@
 let pasta = 0
+let pizza = 0
+let burger = 0
+let salad = 0
+let data
 
-async function fetchData() {
-    try {
-        let response = await fetch("main.json", {
-            method: "get"
-        }
+async function fetchData () {
+  try {
+    let response = await fetch('main.json', {
+      method: 'get'
+    })
+    data = await response.json()
 
-        )
-        let data = await response.json()
-
-        data.forEach((item, index) => {
-            if (index == 0) {
-                document.getElementById("name1").innerText = item.Name;
-                document.getElementById("in1").innerText = item.Ingredients;
-                document.getElementById("cost1").innerText = item.Cost;
-            }else if (index == 1) {
-                document.getElementById("name2").innerText = item.Name;
-                document.getElementById("in2").innerText = item.Ingredients;
-                document.getElementById("cost2").innerText = item.Cost;
-            }else if (index == 2) {
-                document.getElementById("name3").innerText = item.Name;
-                document.getElementById("in3").innerText = item.Ingredients;
-                document.getElementById("cost3").innerText = item.Cost;
-            }else if (index == 3) {
-                document.getElementById("name4").innerText = item.Name;
-                document.getElementById("in4").innerText = item.Ingredients;
-                document.getElementById("cost4").innerText = item.Cost;
-            }
-        });
-
-    } catch (error) {
-        console.log(error);
-
-    }
-    finally {
-        console.log("fetch data is over");
-
-    }
+    data.forEach((item, index) => {
+      document.getElementById(`name${index}`).innerText = item.Name
+      document.getElementById(`in${index}`).innerText = item.Ingredients
+      document.getElementById(`cost${index}`).innerText = item.Cost + ' تومان'
+    })
+  } catch (error) {
+    console.log(error)
+  } finally {
+    console.log('fetch data is over')
+  }
 }
 
-fetchData();
+fetchData()
 
-function Pasta() {
-    pasta++;
+function setfoods (food) {
+  if (food == 'pizza') {
+    pizza += 1
+  } else if (food == 'burger') {
+    burger += 1
+  } else if (food == 'salad') {
+    salad += 1
+  } else {
+    pasta += 1
+  }
+  let lastcost = pizza * parseInt(data[2].Cost) + pasta * parseInt(data[0].Cost) + burger * parseInt(data[1].Cost) + salad * parseInt(data[3].Cost)
+  console.log(lastcost)
 }
