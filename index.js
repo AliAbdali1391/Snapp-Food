@@ -4,6 +4,8 @@ let burger = 0
 let salad = 0
 let data
 let Time = 0
+let lastcost
+let fb = true
 
 async function fetchData () {
   try {
@@ -60,11 +62,20 @@ function setfoods (food) {
       pasta * parseInt(data[0].Cost)
     } تومان`
   }
-  let lastcost =
-    pizza * parseInt(data[2].Cost) +
-    pasta * parseInt(data[0].Cost) +
-    burger * parseInt(data[1].Cost) +
-    salad * parseInt(data[3].Cost)
+  if (fb == true) {
+    lastcost =
+      (90 / 100) *
+      (pizza * parseInt(data[2].Cost) +
+        pasta * parseInt(data[0].Cost) +
+        burger * parseInt(data[1].Cost) +
+        salad * parseInt(data[3].Cost))
+  } else {
+    lastcost =
+      pizza * parseInt(data[2].Cost) +
+      pasta * parseInt(data[0].Cost) +
+      burger * parseInt(data[1].Cost) +
+      salad * parseInt(data[3].Cost)
+  }
   document.getElementById('sc').innerHTML = `مجموع: ${lastcost} تومان`
   document.getElementById('sc').style.color = 'black'
   document.getElementById('sc').style.fontSize = '18px'
@@ -107,4 +118,5 @@ function submit () {
       Time = 0
     }, 1000)
   }
+  fb = false
 }
