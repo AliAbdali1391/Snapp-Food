@@ -4,8 +4,13 @@ let burger = 0
 let salad = 0
 let data
 let Time = 0
-let lastcost
 let fb = true
+let sefarshat = [
+  { food: 'pizza', number: 0 },
+  { food: 'Pasta', number: 0 },
+  { food: 'salad', number: 0 },
+  { food: 'burger', number: 0 }
+]
 
 async function fetchData () {
   try {
@@ -34,28 +39,32 @@ function setfoods (food) {
   document.getElementById('pi').style.display = 'block'
   document.getElementById('s').style.display = 'block'
   if (food == 'pizza') {
-    pizza += 1
+    pizza++
+    sefarshat[0].number++
     document.getElementById(
       'pi'
     ).innerHTML = `${pizza} عدد پیتزا مارگاریتا &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       pizza * parseInt(data[2].Cost)
     } تومان`
   } else if (food == 'burger') {
-    burger += 1
+    burger++
+    sefarshat[3].number++
     document.getElementById(
       'b'
     ).innerHTML = `${burger} عدد برگر دوبل &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       burger * parseInt(data[1].Cost)
     } تومان`
   } else if (food == 'salad') {
-    salad += 1
+    salad++
+    sefarshat[2].number++
     document.getElementById(
       's'
     ).innerHTML = `${salad} عدد سالاد سزار &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       salad * parseInt(data[3].Cost)
     } تومان`
   } else {
-    pasta += 1
+    pasta++
+    sefarshat[1].number++
     document.getElementById(
       'pa'
     ).innerHTML = `${pasta} عدد پاستا آلفردو &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
@@ -63,22 +72,24 @@ function setfoods (food) {
     } تومان`
   }
   if (fb == true) {
-    lastcost =
+    document.getElementById('sc').innerHTML = `مجموع: ${
       (90 / 100) *
       (pizza * parseInt(data[2].Cost) +
         pasta * parseInt(data[0].Cost) +
         burger * parseInt(data[1].Cost) +
         salad * parseInt(data[3].Cost))
+    } تومان`
   } else {
-    lastcost =
+    document.getElementById('sc').innerHTML = `مجموع: ${
       pizza * parseInt(data[2].Cost) +
       pasta * parseInt(data[0].Cost) +
       burger * parseInt(data[1].Cost) +
       salad * parseInt(data[3].Cost)
+    } تومان`
   }
-  document.getElementById('sc').innerHTML = `مجموع: ${lastcost} تومان`
   document.getElementById('sc').style.color = 'black'
   document.getElementById('sc').style.fontSize = '18px'
+  console.log(sefarshat)
 }
 
 function submit () {
