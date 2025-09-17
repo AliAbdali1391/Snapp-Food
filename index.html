@@ -15,10 +15,9 @@
     <h4 id="menu">منو</h4>
     <div class="px-3 mt-3"
         style="width: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
-        <div>
-            <div class="border border-1"
-                style="border-radius: 10px; height: 300px; width: 250px; padding-top: 20px; display: inline-block; margin-left: 20px;">
-                <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+        <div id="main" style="display: flex; justify-content: center; align-items: center; flex-direction: row;">
+            <div class="mah">
+                <div class="g">
                     <img src="https://cdn.tarhpik.com/5_Preview/1403/3/24/174831/Photo-without-background-of-a-plate-of-pasta-with-chicken-1000.webp"
                         height="160px" width="160px" style="border-radius: 10px;">
                     <h6 style="margin-bottom: 12px;" id="name0"></h6>
@@ -29,9 +28,8 @@
                         onclick="setfoods('pasta')">افزودن به سبد</button>
                 </div>
             </div>
-            <div class="border border-1"
-                style="border-radius: 10px; height: 300px; width: 250px; padding-top: 20px; display: inline-block; margin-left: 20px;">
-                <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div class="mah">
+                <div class="g">
                     <img src="https://www.cook-restaurant.com/wp-content/uploads/2022/12/5-1.jpg" height="160px"
                         width="160px" style="border-radius: 10px;">
                     <h6 style="margin-bottom: 12px;" id="name1"></h6>
@@ -42,9 +40,8 @@
                         onclick="setfoods('burger')">افزودن به سبد</button>
                 </div>
             </div>
-            <div class="border border-1"
-                style="border-radius: 10px; height: 300px; width: 250px; padding-right: 11px; padding-top: 20px; display: inline-block; margin-left: 20px;">
-                <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div class="mah">
+                <div class="g">
                     <img src="https://foodcourtbesatmall.com/wp-content/uploads/2019/03/new-pizza1-2.jpg" height="160px"
                         width="160px" style="border-radius: 10px;">
                     <h6 style="margin-bottom: 12px;" id="name2"></h6>
@@ -55,9 +52,8 @@
                         onclick="setfoods('pizza')">افزودن به سبد</button>
                 </div>
             </div>
-            <div class="border border-1"
-                style="border-radius: 10px; height: 300px; width: 250px; padding-right: 11px; padding-top: 20px; display: inline-block; margin-left: 20px;">
-                <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+            <div class="mah">
+                <div class="g">
                     <img src="https://static2.fararu.com/servev2/NWY1N2Mvh1M0/5Uwvb7W7Zm0,/file.png" height="160px"
                         width="160px" style="border-radius: 10px;">
                     <h6 style="margin-bottom: 12px;" id="name3"></h6>
@@ -83,6 +79,18 @@
         style="font-size: 11px; padding-right: 10px; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; border-radius: 10px; background-color: white; font-weight: bold; margin-right: 10px;"
         onclick="submit()">ثبت
         سفارش</button><span id="status"></span>
+    <div style="margin-top: 40px; width: 100%; display: flex; justify-content: center; align-items: center;">
+        <form class="border border-2" style="border-radius: 10px; display: flex; justify-content: center; align-items: center; flex-direction: column; padding-left: 90px; padding-right: 90px;">
+            <label style="margin-bottom: 20px; font-size: 30px;">اضافه کردن محصول</label>
+            <input type="text" class="form-control" placeholder="اسم محصول" style="margin-bottom: 15px;" id="na" required autocomplete="off">
+            <input type="text" class="form-control" placeholder="قیمت محصول" style="margin-bottom: 15px;" id="p" required autocomplete="off">
+            <input type="text" class="form-control" placeholder="اجزای محصول" style="margin-bottom: 15px;" id="d" required autocomplete="off">
+            <input type="text" class="form-control" placeholder="آدرس عکس محصول" style="margin-bottom: 15px;" id="i" required autocomplete="off">
+            <button class="btn btn-success" style="margin-bottom: 10px;" onclick="ap()">اضافه کردن محصول</button>
+        </form>
+    </div>
+    <br>
+    <br>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="index.js"></script>
 </body>

@@ -1,28 +1,45 @@
 #title {
-    margin-right: 10px;
-    margin-bottom: 20px;
-    font-size: 20px;
+  margin-right: 10px;
+  margin-bottom: 20px;
+  font-size: 20px;
 }
 
 #takhfif {
-    border: solid 1px black;
-    border-radius: 20px;
-    display: inline-block;
-    padding-right: 5px;
-    padding-left: 5px;
-    margin-right: 10px;
-    font-size: 12px;
-    margin-bottom: 20px;
+  border: solid 1px black;
+  border-radius: 20px;
+  display: inline-block;
+  padding-right: 5px;
+  padding-left: 5px;
+  margin-right: 10px;
+  font-size: 12px;
+  margin-bottom: 20px;
 }
 
 #menu {
-    margin-right: 10px;
+  margin-right: 10px;
 }
 
 .af:hover {
-    background-color: rgb(222, 219, 219) !important;
+  background-color: rgb(222, 219, 219) !important;
 }
 
 .af {
-    transition: 0.3s;
+  transition: 0.3s;
+}
+
+.mah {
+  border-radius: 10px;
+  height: 300px;
+  width: 250px;
+  padding-top: 20px;
+  display: inline-block !important;
+  margin-left: 20px;
+  border: solid rgb(205, 202, 202) 1px;
+}
+
+.g {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }

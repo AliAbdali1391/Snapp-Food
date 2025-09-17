@@ -5,12 +5,15 @@ let salad = 0
 let data
 let Time = 0
 let fb = true
+let counter = 0
+let cou
 let sefarshat = [
   { food: 'pizza', number: 0 },
   { food: 'Pasta', number: 0 },
   { food: 'salad', number: 0 },
   { food: 'burger', number: 0 }
 ]
+let products = []
 
 async function fetchData () {
   try {
@@ -130,4 +133,39 @@ function submit () {
     }, 1000)
   }
   fb = false
+}
+
+function ap () {
+  event.preventDefault()
+  let n = document.getElementById('na')
+  let p = document.getElementById('p')
+  let d = document.getElementById('d')
+  let i = document.getElementById('i')
+  products.push({
+    Name: n.value,
+    Price: parseInt(p.value),
+    Description: d.value,
+    image: i.value
+  })
+  cou = counter + 0
+  products.forEach((item, index) => {
+    let div = document.createElement('div')
+    if (cou == index) {
+      div.innerHTML = `<div class="mah"><div class="g"><img src=${
+        item.image
+      } height="160px" width="160px" style="border-radius: 10px;"><h6 style="margin-bottom: 12px;" id="name0">${
+        item.Name
+      }</h6><h6 style="font-size: 12px; color: rgb(141, 140, 140); margin-bottom: 12px;" id="in0">${
+        item.Description
+      }</h6><h6 id="cost0">${item.Price + ' تومان'}</h6><button class="af"
+                        style="font-size: 11px; padding-right: 10px; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; border-radius: 10px; background-color: white; font-weight: bold;">افزودن به سبد</button></div></div>`
+      document.getElementById('main').append(div)
+    }
+    div = 0
+    n = 0
+    p = 0
+    d = 0
+    i = 0
+    counter++
+  })
 }
