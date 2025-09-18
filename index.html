@@ -15,7 +15,8 @@
     <h4 id="menu">منو</h4>
     <div class="px-3 mt-3"
         style="width: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
-        <div id="main" style="display: flex; justify-content: center; align-items: center; flex-direction: row; flex-wrap: wrap; width: 1600px;">
+        <div id="main"
+            style="display: flex; justify-content: center; align-items: center; flex-direction: row; flex-wrap: wrap; width: 1600px;">
             <div class="mah">
                 <div class="g">
                     <img src="https://cdn.tarhpik.com/5_Preview/1403/3/24/174831/Photo-without-background-of-a-plate-of-pasta-with-chicken-1000.webp"
@@ -78,14 +79,29 @@
     <button class="af"
         style="font-size: 11px; padding-right: 10px; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; border-radius: 10px; background-color: white; font-weight: bold; margin-right: 10px;"
         onclick="submit()">ثبت
-        سفارش</button><span id="status"></span>
+        سفارش</button>
+    <div class="alert alert-primary mx-5 mt-3"
+        style="align-items: center; justify-content: center; flex-direction: row; display: none;" id="alert-p">
+        <span style="font-size: 19px;">درحال پردازش اطلاعات و آماده سازی اطلاعات</span>
+        <img src="Media/Pulse@1x-1.0s-200px-200px.gif" height="48px" width="48px">
+    </div>
+    <div class="alert alert-success mx-5 mt-3"
+        style="align-items: center; justify-content: center; flex-direction: row; display: none;" id="alert-s">
+        <span style="font-size: 19px;" id="status"></span>
+        <img src="https://cdn-icons-png.flaticon.com/512/327/327597.png" height="35px" width="35px" style="margin-right: 5px;">
+    </div>
     <div style="margin-top: 40px; width: 100%; display: flex; justify-content: center; align-items: center;">
-        <form class="border border-2" style="border-radius: 10px; display: flex; justify-content: center; align-items: center; flex-direction: column; padding-left: 90px; padding-right: 90px;">
+        <form class="border border-2"
+            style="border-radius: 10px; display: flex; justify-content: center; align-items: center; flex-direction: column; padding-left: 90px; padding-right: 90px;">
             <label style="margin-bottom: 20px; font-size: 30px;">اضافه کردن محصول</label>
-            <input type="text" class="form-control" placeholder="اسم محصول" style="margin-bottom: 15px;" id="na" required autocomplete="off">
-            <input type="text" class="form-control" placeholder="قیمت محصول" style="margin-bottom: 15px;" id="p" required autocomplete="off">
-            <input type="text" class="form-control" placeholder="اجزای محصول" style="margin-bottom: 15px;" id="d" required autocomplete="off">
-            <input type="text" class="form-control" placeholder="آدرس عکس محصول" style="margin-bottom: 15px;" id="i" required autocomplete="off">
+            <input type="text" class="form-control" placeholder="اسم محصول" style="margin-bottom: 15px;" id="na"
+                required autocomplete="off">
+            <input type="text" class="form-control" placeholder="قیمت محصول" style="margin-bottom: 15px;" id="p"
+                required autocomplete="off">
+            <input type="text" class="form-control" placeholder="اجزای محصول" style="margin-bottom: 15px;" id="d"
+                required autocomplete="off">
+            <input type="text" class="form-control" placeholder="آدرس عکس محصول" style="margin-bottom: 15px;" id="i"
+                required autocomplete="off">
             <button class="btn btn-success" style="margin-bottom: 10px;" onclick="ap()">اضافه کردن محصول</button>
         </form>
     </div>

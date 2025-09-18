@@ -105,32 +105,20 @@ function submit () {
       pasta * parseInt(data[0].time) +
       burger * parseInt(data[1].time) +
       salad * parseInt(data[3].time)
-    document.getElementById('sc').innerHTML = 'سبد شما خالی است'
-    document.getElementById('sc').style.fontSize = '14px'
-    document.getElementById('sc').style.color = 'rgb(82, 79, 79)'
-    document.getElementById('pa').innerHTML = ''
-    document.getElementById('pa').style.display = 'none'
-    document.getElementById('s').innerHTML = ''
-    document.getElementById('s').style.display = 'none'
-    document.getElementById('b').innerHTML = ''
-    document.getElementById('b').style.display = 'none'
-    document.getElementById('pi').innerHTML = ''
-    document.getElementById('pi').style.display = 'none'
-    document.getElementById('status').style.color = 'red'
-    document.getElementById('status').innerHTML =
-      ' در حال پردازش اطلاعات برای تعیین زمان آماده سازی سفارش'
-
+    document.getElementById('alert-p').style.display = 'flex'
     setTimeout(() => {
-      document.getElementById('status').style.color = 'green'
-      document.getElementById(
-        'status'
-      ).innerHTML = ` سفارش شما تا ${Time} دقیقه دیگر آماده خواهد شد`
+      document.getElementById('alert-p').style.display = "none"
+      document.getElementById('alert-s').style.display = "flex"
+      document.getElementById('status').innerText = `سفارش شما تا ${Time} دقیقه آماده می شود`
       pasta = 0
       pizza = 0
       burger = 0
       salad = 0
       Time = 0
-    }, 1000)
+    }, 2000)
+    setTimeout(() => {
+      document.getElementById('alert-s').style.display = "none"
+    }, 4000);
   }
   fb = false
 }
