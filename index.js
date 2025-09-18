@@ -166,6 +166,10 @@ function ap () {
     p = 0
     d = 0
     i = 0
-    counter++
   })
+  counter++
+  document.getElementById('na').value = ''
+  document.getElementById('p').value = ''
+  document.getElementById('d').value = ''
+  document.getElementById('i').value = ''
 }
