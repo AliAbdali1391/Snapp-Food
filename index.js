@@ -97,7 +97,10 @@ function setfoods (food) {
 
 function submit () {
   if (pasta == 0 && pizza == 0 && salad == 0 && burger == 0) {
-    alert('لطفا غذایی را انتخاب کنید!')
+    document.getElementById('alert-d').style.display = 'flex'
+    setTimeout(() => {
+      document.getElementById('alert-d').style.display = 'none'
+    }, 2000)
     return
   } else {
     Time =
@@ -107,18 +110,30 @@ function submit () {
       salad * parseInt(data[3].time)
     document.getElementById('alert-p').style.display = 'flex'
     setTimeout(() => {
-      document.getElementById('alert-p').style.display = "none"
-      document.getElementById('alert-s').style.display = "flex"
-      document.getElementById('status').innerText = `سفارش شما تا ${Time} دقیقه آماده می شود`
+      document.getElementById('alert-p').style.display = 'none'
+      document.getElementById('alert-s').style.display = 'flex'
+      document.getElementById(
+        'status'
+      ).innerText = `سفارش شما تا ${Time} دقیقه آماده می شود`
+    }, 2000)
+    setTimeout(() => {
+      document.getElementById('alert-s').style.display = 'none'
+      document.getElementById('sc').innerHTML = 'سبد شما خالی است'
+      document.getElementById('sc').style.fontSize = '14px'
+      document.getElementById('sc').style.color = 'rgb(82, 79, 79)'
+      document.getElementById('pa').innerHTML = ''
+      document.getElementById('pa').style.display = 'none'
+      document.getElementById('s').innerHTML = ''
+      document.getElementById('s').style.display = 'none'
+      document.getElementById('b').innerHTML = ''
+      document.getElementById('b').style.display = 'none'
+      document.getElementById('pi').innerHTML = ''
       pasta = 0
       pizza = 0
       burger = 0
       salad = 0
       Time = 0
-    }, 2000)
-    setTimeout(() => {
-      document.getElementById('alert-s').style.display = "none"
-    }, 4000);
+    }, 4000)
   }
   fb = false
 }
