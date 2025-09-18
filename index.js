@@ -1,7 +1,3 @@
-let pasta = 0
-let pizza = 0
-let burger = 0
-let salad = 0
 let data
 let Time = 0
 let fb = true
@@ -42,52 +38,48 @@ function setfoods (food) {
   document.getElementById('pi').style.display = 'block'
   document.getElementById('s').style.display = 'block'
   if (food == 'pizza') {
-    pizza++
     sefarshat[0].number++
     document.getElementById(
       'pi'
-    ).innerHTML = `${pizza} عدد پیتزا مارگاریتا &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
-      pizza * parseInt(data[2].Cost)
+    ).innerHTML = `${sefarshat[0].number} عدد پیتزا مارگاریتا &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+      sefarshat[0].number * parseInt(data[2].Cost)
     } تومان`
   } else if (food == 'burger') {
-    burger++
     sefarshat[3].number++
     document.getElementById(
       'b'
-    ).innerHTML = `${burger} عدد برگر دوبل &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
-      burger * parseInt(data[1].Cost)
+    ).innerHTML = `${sefarshat[3].number} عدد برگر دوبل &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+      sefarshat[3].number * parseInt(data[1].Cost)
     } تومان`
   } else if (food == 'salad') {
-    salad++
     sefarshat[2].number++
     document.getElementById(
       's'
-    ).innerHTML = `${salad} عدد سالاد سزار &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
-      salad * parseInt(data[3].Cost)
+    ).innerHTML = `${sefarshat[2].number} عدد سالاد سزار &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+      sefarshat[2].number * parseInt(data[3].Cost)
     } تومان`
   } else {
-    pasta++
     sefarshat[1].number++
     document.getElementById(
       'pa'
-    ).innerHTML = `${pasta} عدد پاستا آلفردو &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
-      pasta * parseInt(data[0].Cost)
+    ).innerHTML = `${sefarshat[1].number} عدد پاستا آلفردو &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+      sefarshat[1].number * parseInt(data[0].Cost)
     } تومان`
   }
   if (fb == true) {
     document.getElementById('sc').innerHTML = `مجموع: ${
       (90 / 100) *
-      (pizza * parseInt(data[2].Cost) +
-        pasta * parseInt(data[0].Cost) +
-        burger * parseInt(data[1].Cost) +
-        salad * parseInt(data[3].Cost))
+      (sefarshat[0].number * parseInt(data[2].Cost) +
+        sefarshat[1].number * parseInt(data[0].Cost) +
+        sefarshat[3].number * parseInt(data[1].Cost) +
+        sefarshat[2].number * parseInt(data[3].Cost))
     } تومان`
   } else {
     document.getElementById('sc').innerHTML = `مجموع: ${
-      pizza * parseInt(data[2].Cost) +
-      pasta * parseInt(data[0].Cost) +
-      burger * parseInt(data[1].Cost) +
-      salad * parseInt(data[3].Cost)
+      sefarshat[0].number * parseInt(data[2].Cost) +
+      sefarshat[1].number * parseInt(data[0].Cost) +
+      sefarshat[3].number * parseInt(data[1].Cost) +
+      sefarshat[2].number * parseInt(data[3].Cost)
     } تومان`
   }
   document.getElementById('sc').style.color = 'black'
@@ -96,7 +88,7 @@ function setfoods (food) {
 }
 
 function submit () {
-  if (pasta == 0 && pizza == 0 && salad == 0 && burger == 0) {
+  if (sefarshat[1].number == 0 && sefarshat[0].number == 0 && sefarshat[2].number == 0 && sefarshat[3].number == 0) {
     document.getElementById('alert-d').style.display = 'flex'
     setTimeout(() => {
       document.getElementById('alert-d').style.display = 'none'
@@ -104,10 +96,10 @@ function submit () {
     return
   } else {
     Time =
-      pizza * parseInt(data[2].time) +
-      pasta * parseInt(data[0].time) +
-      burger * parseInt(data[1].time) +
-      salad * parseInt(data[3].time)
+      sefarshat[0].number * parseInt(data[2].time) +
+      sefarshat[1].number * parseInt(data[0].time) +
+      sefarshat[3].numberr * parseInt(data[1].time) +
+      sefarshat[2].number * parseInt(data[3].time)
     document.getElementById('alert-p').style.display = 'flex'
     setTimeout(() => {
       document.getElementById('alert-p').style.display = 'none'
@@ -128,10 +120,6 @@ function submit () {
       document.getElementById('b').innerHTML = ''
       document.getElementById('b').style.display = 'none'
       document.getElementById('pi').innerHTML = ''
-      pasta = 0
-      pizza = 0
-      burger = 0
-      salad = 0
       Time = 0
     }, 4000)
   }
