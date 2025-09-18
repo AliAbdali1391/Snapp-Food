@@ -39,30 +39,30 @@ function setfoods (food) {
   document.getElementById('s').style.display = 'block'
   if (food == 'pizza') {
     sefarshat[0].number++
-    document.getElementById(
-      'pi'
-    ).innerHTML = `${sefarshat[0].number} عدد پیتزا مارگاریتا &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+    document.getElementById('pi').innerHTML = `${
+      sefarshat[0].number
+    } عدد پیتزا مارگاریتا &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       sefarshat[0].number * parseInt(data[2].Cost)
     } تومان`
   } else if (food == 'burger') {
     sefarshat[3].number++
-    document.getElementById(
-      'b'
-    ).innerHTML = `${sefarshat[3].number} عدد برگر دوبل &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+    document.getElementById('b').innerHTML = `${
+      sefarshat[3].number
+    } عدد برگر دوبل &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       sefarshat[3].number * parseInt(data[1].Cost)
     } تومان`
   } else if (food == 'salad') {
     sefarshat[2].number++
-    document.getElementById(
-      's'
-    ).innerHTML = `${sefarshat[2].number} عدد سالاد سزار &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+    document.getElementById('s').innerHTML = `${
+      sefarshat[2].number
+    } عدد سالاد سزار &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       sefarshat[2].number * parseInt(data[3].Cost)
     } تومان`
   } else {
     sefarshat[1].number++
-    document.getElementById(
-      'pa'
-    ).innerHTML = `${sefarshat[1].number} عدد پاستا آلفردو &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
+    document.getElementById('pa').innerHTML = `${
+      sefarshat[1].number
+    } عدد پاستا آلفردو &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       sefarshat[1].number * parseInt(data[0].Cost)
     } تومان`
   }
@@ -88,7 +88,12 @@ function setfoods (food) {
 }
 
 function submit () {
-  if (sefarshat[1].number == 0 && sefarshat[0].number == 0 && sefarshat[2].number == 0 && sefarshat[3].number == 0) {
+  if (
+    sefarshat[1].number == 0 &&
+    sefarshat[0].number == 0 &&
+    sefarshat[2].number == 0 &&
+    sefarshat[3].number == 0
+  ) {
     document.getElementById('alert-d').style.display = 'flex'
     setTimeout(() => {
       document.getElementById('alert-d').style.display = 'none'
@@ -132,35 +137,45 @@ function ap () {
   let p = document.getElementById('p')
   let d = document.getElementById('d')
   let i = document.getElementById('i')
-  products.push({
-    Name: n.value,
-    Price: parseInt(p.value),
-    Description: d.value,
-    image: i.value
-  })
-  cou = counter + 0
-  products.forEach((item, index) => {
-    let div = document.createElement('div')
-    if (cou == index) {
-      div.innerHTML = `<div class="mah"><div class="g"><img src=${
-        item.image
-      } height="160px" width="160px" style="border-radius: 10px;"><h6 style="margin-bottom: 12px;" id="name0">${
-        item.Name
-      }</h6><h6 style="font-size: 12px; color: rgb(141, 140, 140); margin-bottom: 12px;" id="in0">${
-        item.Description
-      }</h6><h6 id="cost0">${item.Price + ' تومان'}</h6><button class="af"
+  if (
+    n.value == '' ||
+    p.value == '' ||
+    d.value == '' ||
+    i.value == '' ||
+    p.value === NaN
+  ) {
+    
+  } else {
+    products.push({
+      Name: n.value,
+      Price: parseInt(p.value),
+      Description: d.value,
+      image: i.value
+    })
+    cou = counter + 0
+    products.forEach((item, index) => {
+      let div = document.createElement('div')
+      if (cou == index) {
+        div.innerHTML = `<div class="mah"><div class="g"><img src=${
+          item.image
+        } height="160px" width="160px" style="border-radius: 10px;"><h6 style="margin-bottom: 12px;" id="name0">${
+          item.Name
+        }</h6><h6 style="font-size: 12px; color: rgb(141, 140, 140); margin-bottom: 12px;" id="in0">${
+          item.Description
+        }</h6><h6 id="cost0">${item.Price + ' تومان'}</h6><button class="af"
                         style="font-size: 11px; padding-right: 10px; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; border-radius: 10px; background-color: white; font-weight: bold;">افزودن به سبد</button></div></div>`
-      document.getElementById('main').append(div)
-    }
-    div = 0
-    n = 0
-    p = 0
-    d = 0
-    i = 0
-  })
-  counter++
-  document.getElementById('na').value = ''
-  document.getElementById('p').value = ''
-  document.getElementById('d').value = ''
-  document.getElementById('i').value = ''
+        document.getElementById('main').append(div)
+      }
+      div = 0
+      n = 0
+      p = 0
+      d = 0
+      i = 0
+    })
+    counter++
+    document.getElementById('na').value = ''
+    document.getElementById('p').value = ''
+    document.getElementById('d').value = ''
+    document.getElementById('i').value = ''
+  }
 }
