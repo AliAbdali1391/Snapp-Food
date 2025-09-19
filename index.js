@@ -37,6 +37,9 @@ function setfoods (food) {
   document.getElementById('b').style.display = 'block'
   document.getElementById('pi').style.display = 'block'
   document.getElementById('s').style.display = 'block'
+  document.getElementById('bap').style.display = 'inline-block'
+  document.getElementById('ban').style.display = 'inline-block'
+  document.getElementById('pb').style.display = 'flex'
   if (food == 'pizza') {
     sefarshat[0].number++
     document.getElementById('pi').innerHTML = `${
@@ -58,13 +61,24 @@ function setfoods (food) {
     } عدد سالاد سزار &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       sefarshat[2].number * parseInt(data[3].Cost)
     } تومان`
-  } else {
+  } else if (food == 'pasta') {
     sefarshat[1].number++
     document.getElementById('pa').innerHTML = `${
       sefarshat[1].number
     } عدد پاستا آلفردو &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${
       sefarshat[1].number * parseInt(data[0].Cost)
     } تومان`
+  } else {
+    products.forEach((item, index) => {
+      if (food == item.MName) {
+        sefarshat[index + 3].number++
+        let pr = sefarshat[index + 3].number * item.Price
+        let te = sefarshat[index + 3].number
+        document.getElementById('ban').innerHTML = `${te} عدد ${item.Name}`
+        document.getElementById('bap').innerHTML = `${pr} تومان`
+        te = 0
+      }
+    })
   }
   if (fb == true) {
     document.getElementById('sc').innerHTML = `مجموع: ${
@@ -103,7 +117,7 @@ function submit () {
     Time =
       sefarshat[0].number * parseInt(data[2].time) +
       sefarshat[1].number * parseInt(data[0].time) +
-      sefarshat[3].numberr * parseInt(data[1].time) +
+      sefarshat[3].number * parseInt(data[1].time) +
       sefarshat[2].number * parseInt(data[3].time)
     document.getElementById('alert-p').style.display = 'flex'
     setTimeout(() => {
@@ -125,6 +139,17 @@ function submit () {
       document.getElementById('b').innerHTML = ''
       document.getElementById('b').style.display = 'none'
       document.getElementById('pi').innerHTML = ''
+      document.getElementById('pi').style.display = 'none'
+      document.getElementById('bap').style.display = 'none'
+      document.getElementById('ban').style.display = 'none'
+      document.getElementById('pb').style.display = 'none'
+      document.getElementById('bap').innerHTML = ''
+      document.getElementById('ban').innerHTML = ''
+      document.getElementById('pb').innerHTML = ''
+      sefarshat[0].number = 0
+      sefarshat[1].number = 0
+      sefarshat[2].number = 0
+      sefarshat[3].number = 0
       Time = 0
     }, 4000)
   }
@@ -137,21 +162,28 @@ function ap () {
   let p = document.getElementById('p')
   let d = document.getElementById('d')
   let i = document.getElementById('i')
+  let m = document.getElementById('m')
   if (
     n.value == '' ||
     p.value == '' ||
     d.value == '' ||
     i.value == '' ||
-    p.value === NaN
+    m.value == '' ||
+    p.value == NaN
   ) {
-    
+    document.getElementById('alert-w').style.display = 'flex'
+    setTimeout(() => {
+      document.getElementById('alert-w').style.display = 'none'
+    }, 2000)
   } else {
     products.push({
       Name: n.value,
       Price: parseInt(p.value),
       Description: d.value,
-      image: i.value
+      image: i.value,
+      MName: m.value
     })
+    sefarshat.push({ food: m.value, number: 0 })
     cou = counter + 0
     products.forEach((item, index) => {
       let div = document.createElement('div')
@@ -163,19 +195,23 @@ function ap () {
         }</h6><h6 style="font-size: 12px; color: rgb(141, 140, 140); margin-bottom: 12px;" id="in0">${
           item.Description
         }</h6><h6 id="cost0">${item.Price + ' تومان'}</h6><button class="af"
-                        style="font-size: 11px; padding-right: 10px; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; border-radius: 10px; background-color: white; font-weight: bold;">افزودن به سبد</button></div></div>`
+                        style="font-size: 11px; padding-right: 10px; padding-left: 10px; padding-top: 5px; padding-bottom: 5px; border-radius: 10px; background-color: white; font-weight: bold;" onclick="setfoods('${
+                          item.MName
+                        }')">افزودن به سبد</button></div></div>`
         document.getElementById('main').append(div)
       }
-      div = 0
-      n = 0
-      p = 0
-      d = 0
-      i = 0
+      div = null
+      // n = null
+      // p = null
+      // d = null
+      // i = null
+      // m = null
     })
     counter++
     document.getElementById('na').value = ''
     document.getElementById('p').value = ''
     document.getElementById('d').value = ''
     document.getElementById('i').value = ''
+    document.getElementById('m').value = ''
   }
 }
