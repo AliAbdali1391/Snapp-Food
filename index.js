@@ -99,6 +99,10 @@ function setfoods (food) {
   document.getElementById('sc').style.color = 'black'
   document.getElementById('sc').style.fontSize = '18px'
   console.log(sefarshat)
+  console.log(sefarshat[0].number * parseInt(data[2].Cost));
+  console.log(sefarshat[1].number * parseInt(data[0].Cost));
+  console.log(sefarshat[2].number * parseInt(data[3].Cost));
+  console.log(sefarshat[3].number * parseInt(data[1].Cost));
 }
 
 function submit () {
