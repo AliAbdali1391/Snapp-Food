@@ -19,11 +19,13 @@
 }
 
 .af:hover {
-  background-color: rgb(222, 219, 219) !important;
+  background-color: #d6047f !important;
 }
 
 .af {
   transition: 0.3s;
+  background-color: #eb008b !important;
+  color: white;
 }
 
 .mah {
@@ -35,6 +37,7 @@
   margin-left: 20px;
   border: solid rgb(205, 202, 202) 1px;
   margin-top: 15px;
+  box-shadow: rgb(163, 163, 163) 5px 5px 16px;
 }
 
 .g {
