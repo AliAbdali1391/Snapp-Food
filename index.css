@@ -1,3 +1,12 @@
+@font-face {
+  font-family: "Comic-Sans-MS";
+  src: url(./Fonts/Comic\ Sans\ MS.woff);
+}
+
+#nav-sna {
+  font-family: Comic-Sans-MS;
+}
+
 #title {
   margin-right: 10px;
   margin-bottom: 20px;
@@ -26,6 +35,7 @@
   transition: 0.3s;
   background-color: #eb008b !important;
   color: white;
+  border-color: #eb008b;
 }
 
 .mah {
