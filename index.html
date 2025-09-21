@@ -18,15 +18,19 @@
     </div>
     <br>
     <div style="display: flex; justify-content: center; align-items: center;"><button type="button"
-            class="btn btn-primary" id="liveToastBtn">دریافت کد تخفیف</button>
+            class="btn btn-primary" id="liveToastBtn" style="background-color: #eb008b; border-color: #eb008b;">دریافت
+            کد تخفیف</button>
 
         <div class="toast-container position-fixed bottom-0 end-0 p-3">
             <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
                 <div class="toast-header">
-                    <img src="https://fs.sibapp.net/file/image/application/26d83c9526b047f88a6233f465e35117.png.medium" class="rounded me-2" height="20px">
+                    <img src="https://fs.sibapp.net/file/image/application/26d83c9526b047f88a6233f465e35117.png.medium"
+                        class="rounded me-2" height="20px">
                     <strong class="me-auto" style="position: absolute; left: 235px;">Snapp Food</strong>
-                    <small style="position: absolute; right: 270px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Now</small>
-                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close" style="position: absolute; right: 345px;"></button>
+                    <small
+                        style="position: absolute; right: 270px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Now</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"
+                        style="position: absolute; right: 345px;"></button>
                 </div>
                 <div class="toast-body">
                     کد تخفیف شما Food10darsad است برای اولین خرید شما 10% تخفیف
@@ -122,28 +126,53 @@
         style="align-items: center; justify-content: center; flex-direction: row; display: none;" id="alert-d">
         <span style="font-size: 19px;">لطفا غذایی انتخاب کنید و بعد دکمه ثبت سفارش را کلیک کنید</span>
     </div>
-    <div
-        style="margin-top: 40px; width: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column;">
-        <form class="border border-2"
-            style="border-radius: 10px; display: flex; justify-content: center; align-items: center; flex-direction: column; padding-left: 90px; padding-right: 90px;"
-            id="product-form">
-            <label style="margin-bottom: 20px; font-size: 30px;">اضافه کردن محصول</label>
-            <input type="text" class="form-control" placeholder="اسم محصول" style="margin-bottom: 15px;" id="na"
-                autocomplete="off">
-            <input type="text" class="form-control" placeholder="قیمت محصول" style="margin-bottom: 15px;" id="p"
-                autocomplete="off">
-            <input type="text" class="form-control" placeholder="اجزای محصول" style="margin-bottom: 15px;" id="d"
-                autocomplete="off">
-            <input type="text" class="form-control" placeholder="آدرس عکس محصول" style="margin-bottom: 15px;" id="i"
-                autocomplete="off">
-            <input type="text" class="form-control" placeholder="اسم مستعار" style="margin-bottom: 15px;" id="m"
-                title="اسم اولیه محصول به انگلیسی" autocomplete="off">
-            <button class="btn btn-success" style="margin-bottom: 10px;" onclick="ap()">اضافه کردن محصول</button>
-        </form>
-        <div class="alert alert-warning mx-5 mt-3"
-            style="align-items: center; justify-content: center; flex-direction: row; display: none;" id="alert-w">
-            <span style="font-size: 19px;">لطفا مقدار مناسبی را وارد فیلد های بالا کنید</span>
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div
+                        style="margin-top: 40px; width: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column;">
+                        <form class="border border-2"
+                            style="border-radius: 10px; display: flex; justify-content: center; align-items: center; flex-direction: column; padding-left: 90px; padding-right: 90px;"
+                            id="product-form">
+                            <label style="margin-bottom: 20px; font-size: 30px;">اضافه کردن محصول</label>
+                            <input type="text" class="form-control" placeholder="اسم محصول" style="margin-bottom: 15px;"
+                                id="na" autocomplete="off">
+                            <input type="text" class="form-control" placeholder="قیمت محصول"
+                                style="margin-bottom: 15px;" id="p" autocomplete="off">
+                            <input type="text" class="form-control" placeholder="اجزای محصول"
+                                style="margin-bottom: 15px;" id="d" autocomplete="off">
+                            <input type="text" class="form-control" placeholder="آدرس عکس محصول"
+                                style="margin-bottom: 15px;" id="i" autocomplete="off">
+                            <input type="text" class="form-control" placeholder="اسم مستعار"
+                                style="margin-bottom: 15px;" id="m" title="اسم اولیه محصول به انگلیسی"
+                                autocomplete="off">
+                            <button class="btn btn-success" style="margin-bottom: 10px;" onclick="ap()"
+                                data-bs-dismiss="modal">اضافه کردن
+                                محصول</button>
+                        </form>
+                        <div class="alert alert-warning mx-5 mt-3"
+                            style="align-items: center; justify-content: center; flex-direction: row; display: none;"
+                            id="alert-w">
+                            <span style="font-size: 19px;">لطفا مقدار مناسبی را وارد فیلد های بالا کنید</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
         </div>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal"
+            style="background-color: #eb008b; border-color: #eb008b;">
+            اضافه کردن محصول
+        </button>
     </div>
     <br>
     <br>
