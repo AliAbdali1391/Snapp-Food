@@ -16,7 +16,24 @@
         style="background-color: #eb008b; width: 100%; height: 90px; display: flex; justify-content: center; align-items: center;">
         <h1 id="title" style="color: white;">Snapp food</h1>
     </div>
-    <div id="takhfif"><span>۱۰% تخفیف اولین سفارش شما</span></div>
+    <br>
+    <div style="display: flex; justify-content: center; align-items: center;"><button type="button"
+            class="btn btn-primary" id="liveToastBtn">دریافت کد تخفیف</button>
+
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="toast-header">
+                    <img src="https://fs.sibapp.net/file/image/application/26d83c9526b047f88a6233f465e35117.png.medium" class="rounded me-2" height="20px">
+                    <strong class="me-auto" style="position: absolute; left: 235px;">Snapp Food</strong>
+                    <small style="position: absolute; right: 270px;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Now</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close" style="position: absolute; right: 345px;"></button>
+                </div>
+                <div class="toast-body">
+                    کد تخفیف شما Food10darsad است برای اولین خرید شما 10% تخفیف
+                </div>
+            </div>
+        </div>
+    </div>
     <h4 id="menu">منو</h4>
     <div class="px-3 mt-3"
         style="width: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
