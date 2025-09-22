@@ -1,3 +1,4 @@
+import { validation } from "./valid.js";
 const toastTrigger = document.getElementById('liveToastBtn')
 const toastLiveExample = document.getElementById('liveToast')
 
@@ -313,10 +314,7 @@ function ap (event) {
   let m = getElementValue('m')
 
   if (n == '' || p == '' || d == '' || i == '' || m == '' || isNaN(p)) {
-    setElementDisplay('alert-w', 'flex')
-    setTimeout(() => {
-      setElementDisplay('alert-w', 'none')
-    }, 2000)
+    validation()
   } else {
     products.push({
       Name: n,
